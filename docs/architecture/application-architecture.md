@@ -1,5 +1,11 @@
 # Application Architecture
 
+## Cricket pilot (2026-12-18 NZ)
+
+Expo routes Cricket Insights, Predictions and Prediction History through a single Big Bash reader. All Cricket, All T20 and Big Bash address the same men's BBL dataset in the pilot. The CLI links explicit TAB NZ event IDs to verified Cricket Australia fixtures and ingests Cricsheet results independently. Supabase freezes eligible forecasts and serves aggregates and pages through a read-only RPC. [Cricket feature plan](../branches/features/cricket-insights/cricket-insights_plan.md)
+
+The canonical architecture YAML includes this pilot. Regenerate the rendered HTML, PDF, PNG and JPEG when updating the diagram outputs.
+
 Updated 2026-09-23: the canonical YAML adds UEFA Nations League with TAB markets,
 official UEFA regulation-time results, Football insights and current singles.
 Rendered architecture outputs need regeneration before being treated as current.

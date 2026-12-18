@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "cricket:bbl": "node scripts/cricket-bbl-pilot.mjs",
     "backfill:race-fixtures": "node scripts/backfill-race-fixtures-to-supabase.mjs",
     "backfill:historical-multi-backtests": "node scripts/backfill-historical-multi-backtests.mjs",
     "backfill:single-win-percentage": "node scripts/backfill-single-win-percentage-from-multi-legs.mjs",

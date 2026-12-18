@@ -15,6 +15,8 @@ GraphQL introspection is disabled. A request using `__schema` or `__type` return
 GraphQL introspection is disabled by Cosmo Router
 ```
 
+Cricket probes on 2026-12-18 NZ confirmed the Chrome Big Bash competition response includes TAB event IDs, advertised starts and primary Match Betting prices. The standalone `SportingEventScreenV2` request returned the same two Fixed Win prices for a known match ID. Standalone category and competition list requests returned empty HTTP 200 bodies, including a replay of the competition query observed in Chrome. The EPL control had the same failure. Scheduled competition discovery remains unverified. [Cricket data source validation](./cricket-data-sources.md)
+
 ### Public persisted-query recovery — 2026-11-24 NZ
 
 The local regional restriction was caused by the user's VPN. After the user

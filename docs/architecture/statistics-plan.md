@@ -1,5 +1,11 @@
 # Statistics Plan
 
+## Big Bash Market odds pilot (2026-12-18 NZ)
+
+The pilot selects the shorter-priced team from a complete pre-match TAB NZ Match Betting Fixed Win market. Each team's market-implied probability is its inverse decimal price divided by the sum of both inverse prices. Equal prices leave the forecast unavailable. The first fresh eligible snapshot within 24 hours of first ball is frozen.
+
+BBL win rates, Brier score, log loss and notional $1 returns use verified decisive outcomes with a frozen forecast. Official ties, no results, ambiguous results and schedule conflicts remain visible outside the scored and return denominators. Insights uses 50c favourite-price buckets. Accuracy and return metrics include the sample size and stay unavailable until a forecast is scored.
+
 ## Context
 
 The app should support favourite-performance statistics once the historical race

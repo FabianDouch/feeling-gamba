@@ -1,5 +1,11 @@
 # Supabase Data Model
 
+## Cricket Big Bash pilot (2026-12-18 NZ)
+
+`202612180001_cricket_bbl_pilot.sql` adds private `cricket_bbl_matches` and `cricket_bbl_tab_snapshots` tables. Fixtures use Cricket Australia match ID and season/match number, and retain unique TAB event and Cricsheet result IDs. Snapshots retain TAB market and entrant IDs, decimal prices and capture time. A partial unique index allows one first eligible market forecast per fixture. Fixture-locked writes keep retries and simultaneous captures consistent. A corrected fixture schedule flags the match for review and removes it from upcoming forecasts and scoring.
+
+Service-role RPCs `capture_cricket_bbl` and `settle_cricket_bbl` handle writes. Result revisions update separately from frozen forecast inputs. Public `get_cricket_bbl_pilot` returns full-scope metrics and a 20-row page, with history dates and cutoffs in Pacific/Auckland. Verified team winners score and contribute returns in the pilot. Ties, no results and unresolved outcomes retain their official state.
+
 ## Context
 
 The database should normalize racing entities while preserving raw source details. Source data will be incomplete or inconsistent across TAB GraphQL, TAB Form Guide, HRNZ, and future sources.

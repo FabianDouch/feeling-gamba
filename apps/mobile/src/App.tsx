@@ -10,6 +10,7 @@ import { hasSupabaseClientConfig } from "./config/env";
 import { AuthProvider, useAuth } from "./data/authSession";
 import { configurePredictionNotificationHandler } from "./data/userPredictionNotifications";
 import { AccountScreen } from "./screens/AccountScreen";
+import { CricketPilotScreen } from "./screens/CricketPilotScreen";
 import { InsightsScreen } from "./screens/InsightsScreen";
 import { PredictionHistoryScreen } from "./screens/PredictionHistoryScreen";
 import { PredictionsScreen } from "./screens/PredictionsScreen";
@@ -136,7 +137,10 @@ function AppShell() {
             <SportLeagueSelector state={sportScopeState} onChange={setSportScopeState} />
           ) : null}
 
-          {activePage === "insights" ? (
+          {sportScope.group === "cricket" &&
+          (activePage === "insights" || activePage === "predictions" || activePage === "predictionHistory") ? (
+            <CricketPilotScreen league={sportScope.league} view={activePage === "predictionHistory" ? "history" : activePage} />
+          ) : activePage === "insights" ? (
             <InsightsScreen scope={sportScope} onSelectLeague={openLeague} />
           ) : activePage === "recommendations" ? (
             <RecommendationsScreen refreshSignal={recommendationsRefreshSignal} />

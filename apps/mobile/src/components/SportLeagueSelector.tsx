@@ -9,7 +9,7 @@ export function SportLeagueSelector({ state, onChange }: Props) {
   return <View style={styles.card}>
     <ScopeRow label="Sport" options={SPORT_OPTIONS} selected={scope.group}
       onChange={(value) => onChange((current) => selectSportGroup(current, value))} />
-    <ScopeRow label="League" options={LEAGUE_OPTIONS[scope.group]} selected={scope.league}
+    <ScopeRow label={scope.group === "cricket" ? "Scope" : "League"} options={LEAGUE_OPTIONS[scope.group]} selected={scope.league}
       onChange={(value) => onChange((current) => selectLeagueScope(current, value))} />
   </View>;
 }

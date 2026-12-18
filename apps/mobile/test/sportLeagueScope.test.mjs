@@ -30,7 +30,7 @@ test("legacy prediction routing leaves combined and cup scopes to their dedicate
   for (const [group, leagues] of Object.entries(LEAGUE_OPTIONS)) {
     for (const { value: league } of leagues) {
       const route = getPredictionLeague({ group, league });
-      if (["all_football", "europaleague", "eflcup", "all_combat_sports", "tennis", "nfl"].includes(league)) {
+      if (group === "cricket" || ["all_football", "europaleague", "eflcup", "all_combat_sports", "tennis", "nfl"].includes(league)) {
         assert.equal(route, null, league);
       } else if (league.startsWith("all_rugby")) {
         assert.equal(route, league === "all_rugby_union" ? "npc" : "nrl");
@@ -39,6 +39,16 @@ test("legacy prediction routing leaves combined and cup scopes to their dedicate
       }
     }
   }
+});
+
+test("cricket defaults to all matches and remembers a format or competition across sport switches", () => {
+  let state = selectSportGroup(createSportScopeState(), "cricket");
+  assert.deepEqual(getSportScope(state), { group: "cricket", league: "all_cricket" });
+  for (const scope of ["all_cricket_t20", "all_cricket_one_day", "all_cricket_tests", "cricket_bbl", "cricket_super_smash"]) {
+    state = selectLeagueScope(state, scope);
+    assert.equal(getSportScope(selectSportGroup(selectSportGroup(state, "football"), "cricket")).league, scope);
+  }
+  assert.equal(selectLeagueScope(state, "all_football"), state);
 });
 
 test("football navigation retains all ten collected leagues including both cups", () => {

@@ -1,7 +1,8 @@
 # Updated 2026-10-15: home-favourite and equal-blend trials added; rendered outputs need regeneration.
+# Updated 2026-12-18: manual Big Bash pilot added; rendered outputs need regeneration.
 version: 1
 name: Feeling Gamba MVP Application Architecture
-last_updated: "2026-09-25"
+last_updated: "2026-12-18"
 
 purpose:
   summary: >
@@ -22,6 +23,14 @@ scope:
     football_reads: Complete 1000-row paging of pending future football_price_gap_predictions by cohort and optional league, 20-second request timeout, visible whole-read failures, kickoff ordering and 20-row UI pages. Selected-model null probabilities abstain; cards expire at kickoff.
     account_actions: Combined combat views link to individual leagues. Football price-gap variations have no lock or notification identities.
     selection_state: Prediction views retain football format/model-variation state and separate UFC/PFL format/model selections above the combined/individual render branches; request and account state remain league scoped.
+    cricket_pilot:
+      competition: Men's Big Bash League
+      market_source: TAB NZ Match Betting Fixed Win by explicit event ID
+      fixture_source: Cricket Australia match ID and verified first-ball time
+      result_source: Cricsheet Big Bash JSON with source result revision
+      storage: [cricket_bbl_matches, cricket_bbl_tab_snapshots]
+      public_read: get_cricket_bbl_pilot
+      schedule: Manual capture and result reconciliation until standalone TAB fixture discovery is verified
   race_day_coverage:
     mode: all_domestic
     countries:

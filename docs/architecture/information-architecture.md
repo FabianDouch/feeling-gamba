@@ -1,5 +1,11 @@
 # Information Architecture
 
+## Cricket pilot (2026-12-18 NZ)
+
+Cricket shares the session sport selection across Insights, Predictions and Prediction History. Its **Scope** row defaults to **All Cricket**. **All T20** and **Big Bash** also read the men's BBL pilot. The remaining scopes show an availability message until their sources are connected.
+
+Insights shows fixture and price coverage, official outcomes and price buckets from eligible saved forecasts. Predictions shows upcoming TAB NZ **Singles · Win % · Market odds** forecasts until first ball. Prediction History pages saved forecasts with NZ match-date filters, scoring denominators and the original prices. The canonical information architecture YAML has changed. Regenerate the rendered HTML, PNG and JPEG when updating the diagram outputs.
+
 Updated 2026-09-25: football history defaults to reconstructed Historical
 backtest with a separate Forward trial mode, replacing the earlier reserved
 history views. See Football experimental history below.

@@ -34,6 +34,7 @@ Feeling Gamba is an Expo + Supabase app for tracking racing favourites and outco
 - [Additional football league data source validation](./integrations/additional-football-leagues-data-sources.md)
 - [Tennis data source validation](./integrations/tennis-data-sources.md)
 - [NFL data source validation](./integrations/nfl-data-sources.md)
+- [Cricket data source validation](./integrations/cricket-data-sources.md)
 - [TAB Form Guide notes](./integrations/tab-form-guide.md)
 - [HRNZ notes](./integrations/hrnz.md)
 - [Race ID discovery notes](./integrations/race-id-discovery.md)
@@ -46,6 +47,7 @@ Feeling Gamba is an Expo + Supabase app for tracking racing favourites and outco
 - [Football draw insights feature plan](./branches/features/football-draw-insights/football-draw-insights_plan.md)
 - [Shared Sport → League navigation plan](./branches/features/shared-sport-league-navigation/shared-sport-league-navigation_plan.md)
 - [Football price-gap trial plan](./branches/features/football-price-gap-trial/football-price-gap-trial_plan.md)
+- [Cricket insights and predictions feature plan](./branches/features/cricket-insights/cricket-insights_plan.md)
 
 ## Current MVP Goal
 

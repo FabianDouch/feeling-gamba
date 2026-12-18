@@ -1,5 +1,33 @@
 # Scheduled Race Ingestion Plan
 
+## Manual cricket Big Bash pilot
+
+On 18 December 2026 NZ, TAB NZ's Big Bash competition page worked in Chrome, while standalone listing discovery returned empty HTTP 200 responses. The pilot reads a public TAB match-detail request for an explicit event ID and validates the two-way **Match Betting** Fixed Win market against a Cricket Australia fixture. Schedule capture when standalone competition discovery is reliable. [Cricket source evidence](../integrations/cricket-data-sources.md)
+
+Create a fixture manifest from the verified Cricket Australia match page. Use the venue's IANA timezone for `fixtureDate` and the confirmed UTC first-ball time for `startsAt`. A result-only fixture may omit `tabEventId`.
+
+```json
+{
+  "matchId": "CA:40723",
+  "tabEventId": "9e5cca67-3774-4b4d-9eeb-6d14c9729b37",
+  "season": "2026/27",
+  "matchNumber": 5,
+  "homeTeam": "Melbourne Stars",
+  "awayTeam": "Adelaide Strikers",
+  "venue": "MCG, Melbourne",
+  "fixtureDate": "2026-12-18",
+  "timeZone": "Australia/Melbourne",
+  "startsAt": "2026-12-18T08:15:00Z"
+}
+```
+
+```bash
+npm --workspace @feeling-gamba/ingestion run cricket:bbl -- capture --fixture=/path/to/cricket-fixture.json --dry-run
+npm --workspace @feeling-gamba/ingestion run cricket:bbl -- settle --fixture=/path/to/ca-40719.json --result=/path/to/1545498.json --dry-run
+```
+
+Extract the matching numeric filename from the [Cricsheet Big Bash League archive](https://cricsheet.org/downloads/). Confirm the match number from the result file. Both commands default to dry run. Once the migration is applied to the intended database, use `--write` with the project's service-role configuration to persist. Capture must run before first ball. Within 24 hours of the start, the first fresh snapshot with a unique favourite freezes a forecast. After play, settle through the separate result command. A schedule conflict requires review of the official fixture identity before the match can contribute to predictions and scoring.
+
 ## Context
 
 The MVP needs to capture TAB favourite and MarketMover before each race jumps,

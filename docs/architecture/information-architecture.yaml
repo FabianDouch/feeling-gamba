@@ -1,7 +1,8 @@
 # Updated 2026-11-24: draw and thoroughbred benchmark forecasts added; rendered outputs need regeneration.
+# Updated 2026-12-18: Big Bash pilot added; rendered outputs need regeneration.
 version: 1
 name: Feeling Gamba MVP Information Architecture
-last_updated: "2026-11-24"
+last_updated: "2026-12-18"
 
 purpose:
   summary: >
@@ -32,13 +33,20 @@ navigation:
     entry: insights
     shared_sport_league_scope:
       views: [insights, predictions, prediction_history]
-      sports: [Racing, Tennis, Rugby League, Rugby Union, Football, American Football, Combat Sports]
+      sports: [Racing, Tennis, Rugby League, Rugby Union, Football, Cricket, American Football, Combat Sports]
       controls: Sport -> League -> view-specific controls
       state: Session selection shared across views, remembering the last league per sport; defaults to the first all-sport scope where available.
       availability: All Football current predictions and history include all ten league scopes; cup readers are connected. All Combat Sports shows separate UFC/PFL sections. Tennis/NFL prediction views and PFL prediction history remain explicitly unavailable.
       model_controls: Racing exposes Cash/Win %/Placing. Football Singles exposes Win % and Draw %; other connected leagues expose Win %. Football format/model variation survives all-league and individual drilldowns. UFC/PFL format/model selections are remembered independently within each view.
       responsive: Sport/League options and the application header wrap within narrow-screen bounds.
       league_catalogue: apps/mobile/src/navigation/sportLeagueScope.ts
+      cricket_pilot:
+        controls: Sport -> Scope -> view-specific controls
+        connected_scopes: [All Cricket, All T20, Big Bash]
+        insights: Men's BBL match, price and result coverage with favourite price buckets
+        predictions: Upcoming TAB NZ Singles Win % Market odds forecasts until first ball
+        prediction_history: Frozen forecasts, NZ match-date filters and paged results with full-scope metrics
+        read_model: get_cricket_bbl_pilot
     sections:
       race_days:
         label: Historical Data
